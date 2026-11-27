@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BULL CLONE — THEMOY SHOP</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131824;
+      --card-2: #192030;
+      --border: #252f45;
+      --primary: #f59e0b;
+      --primary-hover: #d97706;
+      --accent: #38bdf8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at top, #161d2f 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 480px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+      padding: 18px 14px;
+      background: linear-gradient(145deg, var(--card), var(--card-2));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .header p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .field input {
+      width: 100%;
+      background: #0d111a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus {
+      border-color: var(--primary);
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .pill-info {
+      background: #0d111a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .pill-info span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .pill-info strong {
+      color: var(--success);
+      font-size: 13px;
+    }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s, background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #ea580c);
+      color: #0b0e14;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px;
+      font-size: 13px;
+    }
+    .progress-wrap {
+      display: none;
+      margin-top: 14px;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #0d111a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      transition: width 0.25s ease;
+    }
+    .log-box {
+      background: #090c12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      height: 165px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      margin-right: 6px;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge">THEMOY SHOP • CPM 1</div>
+      <h1>🐂 BULL CLONE</h1>
+      <p>Duplicador de perfil, autos, diseños y body kits</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>⚙️ Configuración de Clonación</span>
+        <span style="font-size:11px;color:var(--muted);"><span class="status-dot"></span>Listo</span>
+      </div>
+
+      <div class="field">
+        <label for="apiUrl">Servidor / Backend Python (Opcional si usas vista previa)</label>
+        <input type="text" id="apiUrl" placeholder="Ej: https://tu-backend.onrender.com/api/clone" />
+      </div>
+
+      <div class="field">
+        <label for="srcEmail">Correo de cuenta origen (a duplicar)</label>
+        <input type="email" id="srcEmail" placeholder="cuenta_base@gmail.com" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label for="srcPass">Contraseña de cuenta origen</label>
+        <input type="password" id="srcPass" placeholder="••••••••" />
+      </div>
+
+      <div class="field">
+        <label for="cloneCount">Cantidad de cuentas a generar (1 - 700)</label>
+        <input type="number" id="cloneCount" value="5" min="1" max="700" />
+      </div>
+
+      <div class="row-2" style="margin-bottom: 14px;">
+        <div class="pill-info">
+          <span>Clave fija asignada</span>
+          <strong>123456789</strong>
+        </div>
+        <div class="pill-info">
+          <span>ID de jugador (localID)</span>
+          <strong>Único por cuenta</strong>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="startBtn" onclick="iniciarClonacion()">
+        🚀 Iniciar Bull Clone
+      </button>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-header">
+          <span id="progressText">Preparando...</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📋 Cuentas Generadas (correo:contraseña)</span>
+        <span id="counterBadge" style="font-size:12px;color:var(--primary);">0 cuentas</span>
+      </div>
+
+      <div class="log-box" id="outputBox">Esperando inicio de clonación...</div>
+
+      <div class="actions-grid">
+        <button class="btn btn-secondary" onclick="copiarResultados()">📋 Copiar todo</button>
+        <button class="btn btn-secondary" onclick="descargarTxt()">⬇️ Descargar .TXT</button>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Conectado al motor <strong>bull_clone.py</strong> • @themoyshop
+    </div>
+  </div>
+
+  <script>
+    let cuentasGeneradas = [];
+
+    function generarCorreoAleatorio() {
+      const letras = "abcdefghijklmnopqrstuvwxyz";
+      const largo = Math.floor(Math.random() * 5) + 9;
+      let nombre = "";
+      for (let i = 0; i < largo; i++) {
+        nombre += letras.charAt(Math.floor(Math.random() * letras.length));
+      }
+      const nums = Math.floor(Math.random() * 90000) + 100;
+      return `${nombre}${nums}@gmail.com`;
+    }
+
+    function generarIdUnico() {
+      const letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const l1 = letras.charAt(Math.floor(Math.random() * letras.length));
+      const l2 = letras.charAt(Math.floor(Math.random() * letras.length));
+      const nums = String(Math.floor(Math.random() * 1000000)).padStart(6, "0");
+      return `${l1}${l2}${nums}`;
+    }
+
+    async function iniciarClonacion() {
+      const apiUrl = document.getElementById("apiUrl").value.trim();
+      const srcEmail = document.getElementById("srcEmail").value.trim();
+      const srcPass = document.getElementById("srcPass").value.trim();
+      const count = Math.min(700, Math.max(1, parseInt(document.getElementById("cloneCount").value || "1", 10)));
+
+      if (!srcEmail || !srcPass) {
+        alert("Ingresa el correo y la contraseña de la cuenta origen.");
+        return;
+      }
+
+      const btn = document.getElementById("startBtn");
+      const progressWrap = document.getElementById("progressWrap");
+      const progressText = document.getElementById("progressText");
+      const progressPct = document.getElementById("progressPct");
+      const progressFill = document.getElementById("progressFill");
+      const outputBox = document.getElementById("outputBox");
+      const counterBadge = document.getElementById("counterBadge");
+
+      btn.disabled = true;
+      progressWrap.style.display = "block";
+      cuentasGeneradas = [];
+      outputBox.textContent = "Conectando con el motor de clonación...\n";
+
+      if (apiUrl) {
+        try {
+          progressText.textContent = "Enviando lote al servidor Python...";
+          progressPct.textContent = "50%";
+          progressFill.style.width = "50%";
+
+          const resp = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              src_email: srcEmail,
+              src_password: srcPass,
+              count: count
+            })
+          });
+          const data = await resp.json();
+          if (data.accounts && data.accounts.length > 0) {
+            cuentasGeneradas = data.accounts;
+            outputBox.textContent = cuentasGeneradas.join("\n");
+            counterBadge.textContent = `${cuentasGeneradas.length} cuentas`;
+            progressText.textContent = "Clonación real completada";
+            progressPct.textContent = "100%";
+            progressFill.style.width = "100%";
+          } else {
+            outputBox.textContent = "Error: " + (data.message || "No se pudieron clonar las cuentas.");
+          }
+        } catch (err) {
+          outputBox.textContent = "Error de conexión con el servidor: " + err.message;
+        } finally {
+          btn.disabled = false;
+        }
+        return;
+      }
+
+      // Modo vista previa visual (cuando aún no conectas URL de servidor Python)
+      outputBox.textContent = "";
+      for (let i = 1; i <= count; i++) {
+        await new Promise(r => setTimeout(r, 120));
+        const correo = generarCorreoAleatorio();
+        const nuevoId = generarIdUnico();
+        const linea = `${correo}:123456789`;
+        cuentasGeneradas.push(linea);
+
+        outputBox.textContent += `${linea}  [ID: ${nuevoId}]\n`;
+        outputBox.scrollTop = outputBox.scrollHeight;
+
+        const pct = Math.round((i / count) * 100);
+        progressText.textContent = `Vista previa: ${i}/${count}`;
+        progressPct.textContent = `${pct}%`;
+        progressFill.style.width = `${pct}%`;
+        counterBadge.textContent = `${cuentasGeneradas.length} cuentas`;
+      }
+
+      progressText.textContent = "Vista previa finalizada (conecta bull_clone.py para envío real)";
+      btn.disabled = false;
+    }
+
+    function copiarResultados() {
+      if (!cuentasGeneradas.length) {
+        alert("Aún no hay cuentas generadas.");
+        return;
+      }
+      navigator.clipboard.writeText(cuentasGeneradas.join("\n"));
+      alert("Cuentas copiadas en formato correo:123456789");
+    }
+
+    function descargarTxt() {
+      if (!cuentasGeneradas.length) {
+        alert("Aún no hay cuentas generadas.");
+        return;
+      }
+      const blob = new Blob([cuentasGeneradas.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "cuentas_bull_clone.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
