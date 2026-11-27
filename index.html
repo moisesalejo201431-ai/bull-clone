@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BULL CLONE v4 - Panel Completo</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: #0c0f16;
+      color: #f3f4f6;
+      padding: 14px;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .header {
+      background: #151924;
+      border: 1px solid #273044;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 4px; font-size: 21px; }
+    .sub { margin: 0; color: #9ca3af; font-size: 13px; }
+    .panel {
+      background: #151924;
+      border: 1px solid #273044;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    h2 { margin: 0 0 10px; font-size: 16px; color: #93c5fd; }
+    label { display: block; margin: 10px 0 5px; font-size: 13px; font-weight: bold; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0e1118;
+      color: #ffffff;
+      font-size: 14px;
+    }
+    .row { display: flex; gap: 10px; }
+    .row > div { flex: 1; }
+    .grid-btns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    button {
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      color: #fff;
+      background: #2563eb;
+    }
+    button.sec { background: #334155; }
+    button.ok { background: #15803d; }
+    button.warn { background: #b45309; }
+    .status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+      background: #0e1118;
+    }
+    .status.ok { display: block; border: 1px solid #16a34a; color: #86efac; }
+    .status.err { display: block; border: 1px solid #dc2626; color: #fca5a5; }
+    textarea { height: 210px; margin-top: 10px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>BULL CLONE v4</h1>
+      <p class="sub">Inyeccion de lote completo de carros con sirenas, desbloqueos, transferencias y clonacion (hasta 700)</p>
+    </div>
+
+    <div class="panel">
+      <h2>1. Bull Clone (Clonacion masiva 1 - 700)</h2>
+      <div class="row">
+        <div>
+          <label for="cloneCount">Cantidad (1 - 700)</label>
+          <input id="cloneCount" type="number" min="1" max="700" value="10" />
+        </div>
+        <div>
+          <label for="cloneDomain">Dominio</label>
+          <input id="cloneDomain" type="text" value="gmail.com" />
+        </div>
+      </div>
+      <label for="clonePassword">Contrasena fija</label>
+      <input id="clonePassword" type="text" placeholder="Ej: MoyShop2026" />
+      <div class="grid-btns">
+        <button id="btnClone" class="ok">Ejecutar Bull Clone</button>
+        <button id="btnCopy" class="sec">Copiar resultados</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>2. Ajustes, desbloqueos y lote de carros con sirenas</h2>
+      <label for="targetEmail">Correo de la cuenta</label>
+      <input id="targetEmail" type="email" placeholder="cuenta@gmail.com" />
+
+      <div class="row">
+        <div>
+          <label for="amountInput">Monto (monedas / dinero)</label>
+          <input id="amountInput" type="number" min="1" value="10000" />
+        </div>
+        <div>
+          <label for="newIdInput">Cambiar ID</label>
+          <input id="newIdInput" type="text" placeholder="Nuevo ID" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="playerNameInput">Nombre jugador</label>
+          <input id="playerNameInput" type="text" value="THEMOY" />
+        </div>
+        <div>
+          <label for="colorHexInput">Color HEX nombre</label>
+          <input id="colorHexInput" type="text" value="#00FFAA" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="newEmailInput">Nuevo correo</label>
+          <input id="newEmailInput" type="email" placeholder="nuevo@gmail.com" />
+        </div>
+        <div>
+          <label for="newPassInput">Nueva contrasena</label>
+          <input id="newPassInput" type="text" placeholder="Nueva clave" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="sirenTypeInput">Tipo de sirena (opcional, vacio = cada modelo usa la suya)</label>
+          <input id="sirenTypeInput" type="text" placeholder="Ej: Policia Azul/Rojo" />
+        </div>
+      </div>
+
+      <div class="grid-btns">
+        <button onclick="runUpdate('add_coins')">Agregar monedas</button>
+        <button onclick="runUpdate('add_money')">Agregar dinero</button>
+        <button onclick="runUpdate('unlock_houses')" class="sec">Desbloquear casas</button>
+        <button onclick="runUpdate('unlock_paid_engine')" class="sec">Desbloquear motor de paga</button>
+        <button onclick="runUpdate('unlock_smoke')" class="sec">Desbloquear humo</button>
+        <button onclick="runUpdate('pass_levels')" class="sec">Pasar niveles</button>
+        <button onclick="runUpdate('king_rank')" class="warn">Rango King</button>
+        <button onclick="runUpdate('change_credentials')" class="sec">Cambiar correo y clave</button>
+        <button onclick="runUpdate('color_name')" class="sec">Poner color en nombre</button>
+        <button onclick="runUpdate('change_id')" class="sec">Cambiar ID</button>
+        <button onclick="runUpdate('inject_siren_car')" class="ok">Inyectar TODOS los carros sirenas</button>
+        <button onclick="loadAccounts()" class="sec">Ver cuentas guardadas</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>3. Transferir carros de una cuenta a otra</h2>
+      <div class="row">
+        <div>
+          <label for="srcEmail">Cuenta origen</label>
+          <input id="srcEmail" type="email" placeholder="origen@gmail.com" />
+        </div>
+        <div>
+          <label for="dstEmail">Cuenta destino</label>
+          <input id="dstEmail" type="email" placeholder="destino@gmail.com" />
+        </div>
+      </div>
+      <label for="carIndex">Indice del carro (0 = primero)</label>
+      <input id="carIndex" type="number" min="0" value="0" />
+      <div class="grid-btns">
+        <button id="btnTransfer" class="warn">Transferir carro</button>
+        <button onclick="loadAccounts()" class="sec">Actualizar registro</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Salida / Registro</h2>
+      <div id="statusBox" class="status"></div>
+      <textarea id="outputBox" readonly placeholder="Aqui veras las cuentas clonadas, confirmaciones y estados..."></textarea>
+    </div>
+  </div>
+
+  <script>
+    const statusBox = document.getElementById("statusBox");
+    const outputBox = document.getElementById("outputBox");
+
+    function showStatus(msg, isError = false) {
+      statusBox.textContent = msg;
+      statusBox.className = "status " + (isError ? "err" : "ok");
+    }
+
+    document.getElementById("btnClone").addEventListener("click", async () => {
+      const payload = {
+        count: Number(document.getElementById("cloneCount").value),
+        domain: document.getElementById("cloneDomain").value.trim(),
+        password: document.getElementById("clonePassword").value
+      };
+      showStatus("Clonando cuentas...", false);
+      try {
+        const res = await fetch("/api/bull-clone", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) return showStatus(data.error || "Error al clonar.", true);
+        outputBox.value = data.accounts.map(a => `${a.email}:${a.password} | ID:${a.game_id}`).join("\n");
+        if (data.accounts[0] && !document.getElementById("targetEmail").value) {
+          document.getElementById("targetEmail").value = data.accounts[0].email;
+        }
+        showStatus(`Clonadas ${data.created_count} cuentas (Total: ${data.total_accounts}/${data.max_limit}).`, false);
+      } catch (e) {
+        showStatus("Error de conexion.", true);
+      }
+    });
+
+    async function runUpdate(action) {
+      const payload = {
+        action,
+        email: document.getElementById("targetEmail").value.trim(),
+        amount: Number(document.getElementById("amountInput").value || 0),
+        new_id: document.getElementById("newIdInput").value.trim(),
+        player_name: document.getElementById("playerNameInput").value.trim(),
+        hex_color: document.getElementById("colorHexInput").value.trim(),
+        new_email: document.getElementById("newEmailInput").value.trim(),
+        new_password: document.getElementById("newPassInput").value.trim(),
+        siren_type: document.getElementById("sirenTypeInput").value.trim()
+      };
+      try {
+        const res = await fetch("/api/update-account", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) return showStatus(data.error || "Error en la accion.", true);
+        outputBox.value = JSON.stringify(data.account, null, 2);
+        showStatus(data.message, false);
+      } catch (e) {
+        showStatus("Error de conexion.", true);
+      }
+    }
+
+    document.getElementById("btnTransfer").addEventListener("click", async () => {
+      const payload = {
+        source_email: document.getElementById("srcEmail").value.trim(),
+        target_email: document.getElementById("dstEmail").value.trim(),
+        car_index: Number(document.getElementById("carIndex").value || 0)
+      };
+      try {
+        const res = await fetch("/api/transfer-car", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) return showStatus(data.error || "Error al transferir.", true);
+        outputBox.value = JSON.stringify({
+          transferred_car: data.transferred_car,
+          source_cars: data.source_account.cars,
+          target_cars: data.target_account.cars
+        }, null, 2);
+        showStatus(data.message, false);
+      } catch (e) {
+        showStatus("Error de conexion.", true);
+      }
+    });
+
+    async function loadAccounts() {
+      try {
+        const res = await fetch("/api/accounts");
+        const data = await res.json();
+        outputBox.value = JSON.stringify(data.accounts, null, 2);
+        showStatus(`Cuentas en registro: ${data.total_accounts}`, false);
+      } catch (e) {
+        showStatus("Error al consultar cuentas.", true);
+      }
+    }
+
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      if (!outputBox.value) return;
+      try {
+        await navigator.clipboard.writeText(outputBox.value);
+        showStatus("Copiado al portapapeles.", false);
+      } catch (_) {
+        outputBox.select();
+        document.execCommand("copy");
+        showStatus("Seleccionado para copiar.", false);
+      }
+    });
+  </script>
+</body>
+</html>
